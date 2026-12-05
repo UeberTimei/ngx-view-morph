@@ -34,7 +34,7 @@
     },
     "projects/ngx-view-morph": {
       "name": "ngx-view-morph",
-      "version": "0.0.1",
+      "version": "1.0.1",
       "dependencies": {
         "tslib": "^2.3.0",
       },
