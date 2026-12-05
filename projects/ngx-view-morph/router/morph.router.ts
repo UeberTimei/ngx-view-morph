@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
 import { ViewTransitionsFeature, withViewTransitions } from '@angular/router';
 
-import { morphDirection } from './morph.router.helpers';
+import { morphDirection, navigationTypes } from './morph.router.helpers';
 import { animateMorphWindows } from './morph.router.window';
 import { MorphDirection, MorphRouterOptions } from './morph.router.types';
 
@@ -22,6 +22,11 @@ export function provideMorphRouter(options: MorphRouterOptions = {}): ViewTransi
     skipInitialTransition: options.skipInitialTransition ?? true,
     onViewTransitionCreated: ({ transition, from, to }) => {
       animateMorphWindows(transition);
+      if (options.navigationTypes) {
+        // Absent in browsers without view transition types.
+        const { types } = transition as ViewTransition & { types?: Pick<Set<string>, 'add'> };
+        navigationTypes(from, to).forEach((type) => types?.add(type));
+      }
       options.onTransition?.(transition);
       if (!options.directionAware) {
         return;

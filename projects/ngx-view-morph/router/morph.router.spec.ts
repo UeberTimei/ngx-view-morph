@@ -1,4 +1,26 @@
-import { morphDirection, windowClip } from './morph.router.helpers';
+import { morphDirection, navigationTypes, windowClip } from './morph.router.helpers';
+import { RouteNode } from './morph.router.types';
+
+describe('navigationTypes', () => {
+  const route = (morphRoute?: unknown, firstChild: RouteNode | null = null): RouteNode => ({
+    data: { morphRoute },
+    firstChild,
+  });
+
+  it('names both ends after the deepest route', () => {
+    const from = route(undefined, route('list'));
+    const to = route(undefined, route('shell', route('detail')));
+    expect(navigationTypes(from, to)).toEqual(['from-list', 'to-detail']);
+  });
+
+  it('skips an end without a name', () => {
+    expect(navigationTypes(route(), route('detail'))).toEqual(['to-detail']);
+  });
+
+  it('ignores names that are not non-empty strings', () => {
+    expect(navigationTypes(route(''), route(42))).toEqual([]);
+  });
+});
 
 describe('morphDirection', () => {
   it('is "forward" when navigating to a deeper URL', () => {

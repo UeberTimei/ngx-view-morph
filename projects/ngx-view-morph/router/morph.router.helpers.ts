@@ -1,4 +1,18 @@
-import { MorphDirection } from './morph.router.types';
+import { MorphDirection, RouteNode } from './morph.router.types';
+
+/** `data.morphRoute` of the deepest activated route, when it is a non-empty string. */
+function routeName(route: RouteNode): string | null {
+  if (route.firstChild) return routeName(route.firstChild);
+  const name = route.data['morphRoute'];
+  return typeof name === 'string' && name ? name : null;
+}
+
+/** View transition types describing a navigation: `from-<name>` and `to-<name>`. */
+export function navigationTypes(from: RouteNode, to: RouteNode): string[] {
+  return Object.entries({ from: routeName(from), to: routeName(to) }).flatMap(([end, name]) =>
+    name ? [`${end}-${name}`] : [],
+  );
+}
 
 /** Counts non-empty path segments, ignoring query string and hash. */
 export function depth(url: string): number {
