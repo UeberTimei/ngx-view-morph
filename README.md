@@ -1,5 +1,16 @@
 # ngx-view-morph
 
+[![npm version](https://img.shields.io/npm/v/ngx-view-morph?logo=npm&color=cb3837)](https://www.npmjs.com/package/ngx-view-morph)
+[![npm downloads](https://img.shields.io/npm/dm/ngx-view-morph?logo=npm&color=orange)](https://www.npmjs.com/package/ngx-view-morph)
+[![CI](https://img.shields.io/github/actions/workflow/status/UeberTimei/ngx-view-morph/ci.yml?branch=main&logo=githubactions&logoColor=white&label=CI)](https://github.com/UeberTimei/ngx-view-morph/actions/workflows/ci.yml)
+[![Angular 16–22](https://img.shields.io/badge/Angular-16%E2%80%9322-dd0031?logo=angular&logoColor=white)](#requirements)
+[![license](https://img.shields.io/badge/license-MIT-brightgreen)](https://github.com/UeberTimei/ngx-view-morph/blob/main/LICENSE)
+
+[![GitHub repository](https://img.shields.io/badge/GitHub-repository-181717?style=for-the-badge&logo=github)](https://github.com/UeberTimei/ngx-view-morph)
+[![npm package](https://img.shields.io/badge/npm-package-cb3837?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/ngx-view-morph)
+[![Documentation](https://img.shields.io/badge/read-documentation-646cff?style=for-the-badge&logo=vitepress&logoColor=white)](https://uebertimei.github.io/ngx-view-morph/)
+[![Live demo](https://img.shields.io/badge/try-live_demo-2ea44f?style=for-the-badge&logo=angular&logoColor=white)](https://uebertimei.github.io/ngx-view-morph/demo/cards)
+
 Shared-element morph transitions for Angular, built on the native [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API). Works with any UI kit.
 
 Degrades gracefully when the browser lacks View Transition support or the user prefers reduced motion: the DOM mutation still runs, just without the animation.
