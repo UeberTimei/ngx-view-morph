@@ -10,9 +10,29 @@
 
 ## Install
 
-```bash
+::: code-group
+
+```bash [bun]
+bun add ngx-view-morph
+```
+
+```bash [npm]
 npm install ngx-view-morph
 ```
+
+```bash [yarn]
+yarn add ngx-view-morph
+```
+
+```bash [pnpm]
+pnpm add ngx-view-morph
+```
+
+```bash [deno]
+deno add npm:ngx-view-morph
+```
+
+:::
 
 ## Add the default styles
 

@@ -23,7 +23,20 @@ Degrades gracefully when the browser lacks View Transition support or the user p
 ## Install
 
 ```bash
+# bun
+bun add ngx-view-morph
+
+# npm
 npm install ngx-view-morph
+
+# yarn
+yarn add ngx-view-morph
+
+# pnpm
+pnpm add ngx-view-morph
+
+# deno
+deno add npm:ngx-view-morph
 ```
 
 ## Setup
